@@ -17,7 +17,7 @@
 :root{color-scheme:light;
  --bg:#ffffff;--ink:#141a22;--mute:#5b6675;--line:#e2e6eb;
  --card:#f6f7f9;--cerro:#eceef1;--sea:#e6e9ed;--land:#fbfaf6;--cline:#c9cfd6;
- --act:#1d5fd1;--dor:#d7192f;--per:#9aa1aa;--dis:#ffd60a;--disS:#8a6a00}
+ --act:#1d5fd1;--dor:#d7192f;--per:#9aa1aa;--dis:#ffd60a;--disS:#8a6a00;--vet:#14a085}
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -144,8 +144,8 @@ body.tv #tvstamp b{color:#141a22}
  <div class="kpis">
   <div class="kpi" style="--c:var(--act)"><b id="k-act">–</b><span>Clientes Ancestral (activos y vía distribuidor)</span></div>
   <div class="kpi" style="--c:var(--dor)"><b id="k-dor">–</b><span>Venden Bokato, sin Ancestral</span></div>
-  <div class="kpi" style="--c:var(--per)"><b id="k-per">–</b><span>Prospectos (sin Bokato ni Ancestral)</span></div>
-  <div class="kpi" style="--c:var(--dis);display:none"><b id="k-dis">–</b><span>Tiendas vía distribuidor (no son clientes directos)</span></div>
+  <div class="kpi" style="--c:var(--per)"><b id="k-per">–</b><span>Pet shops prospecto (sin Bokato ni Ancestral)</span></div>
+  <div class="kpi" style="--c:var(--vet)"><b id="k-dis">–</b><span>Veterinarias prospecto (sin Bokato ni Ancestral)</span></div>
  </div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Vistas">
@@ -158,7 +158,8 @@ body.tv #tvstamp b{color:#141a22}
  <select id="vend" aria-label="Vendedor"></select>
  <button class="chip" data-cat="activo" aria-pressed="true"><i class="dot" style="--c:var(--act)"></i>Clientes Ancestral</button>
  <button class="chip" data-cat="dormido" aria-pressed="true"><i class="dot" style="--c:var(--dor)"></i>Con Bokato</button>
- <button class="chip" data-cat="perdido" aria-pressed="true"><i class="dot" style="--c:var(--per)"></i>Prospectos</button>
+ <button class="chip" data-cat="perdido" aria-pressed="true"><i class="dot" style="--c:var(--per)"></i>Pet shops</button>
+ <button class="chip" data-cat="vet" aria-pressed="true"><i class="dot" style="--c:var(--vet)"></i>Veterinarias</button>
  <button class="chip" data-cat="dist" aria-pressed="true" hidden><i class="dot" style="--c:var(--dis);--s:var(--disS)"></i>Vía distribuidor</button>
  <button class="chip" id="choro" aria-pressed="true">Color por comuna</button>
  <input id="q" class="grow" type="search" placeholder="Buscar cliente, tienda o comuna" aria-label="Buscar">
@@ -178,7 +179,7 @@ body.tv #tvstamp b{color:#141a22}
  <div id="rstrip" role="toolbar" aria-label="Regiones"><button id="rplay" aria-pressed="false" title="Recorre las regiones automáticamente">▶ Rotar</button><div id="rchips"></div><div class="rprog"><i id="rbar"></i></div></div></div>
  <aside>
   <h2>Por región</h2>
-  <table id="treg"><thead><tr><th>Región</th><th title="Clientes Ancestral">Cli.</th><th title="Venden Bokato, sin Ancestral">Bok.</th><th title="Prospectos sin Bokato ni Ancestral">Pros.</th><th></th></tr></thead><tbody></tbody></table>
+  <table id="treg"><thead><tr><th>Región</th><th title="Clientes Ancestral">Cli.</th><th title="Venden Bokato, sin Ancestral">Bok.</th><th title="Pet shops prospecto">Pros.</th><th title="Veterinarias prospecto">Vet.</th></tr></thead><tbody></tbody></table>
   <h2 id="tcom-h">Comunas RM con más pérdidas</h2>
   <table id="tcom"><thead><tr><th>Comuna</th><th>Clientes</th><th>Sin Ancestral</th></tr></thead><tbody></tbody></table>
   <h2>Bajas confirmadas y motivo</h2>
@@ -193,7 +194,7 @@ body.tv #tvstamp b{color:#141a22}
  </aside>
 </div>
 <div class="legend">
- <span><i class="dot" style="--c:var(--act)"></i>Cliente Ancestral (activo o vía distribuidor)</span><span><i class="dot" style="--c:var(--dor)"></i>Vende Bokato, sin Ancestral</span><span><i class="dot" style="--c:var(--per)"></i>Prospecto sin Bokato ni Ancestral</span>
+ <span><i class="dot" style="--c:var(--act)"></i>Cliente Ancestral (activo o vía distribuidor)</span><span><i class="dot" style="--c:var(--dor)"></i>Vende Bokato, sin Ancestral</span><span><i class="dot" style="--c:var(--per)"></i>Pet shop prospecto o ex cliente (sin Bokato ni Ancestral)</span><span><i class="dot" style="--c:var(--vet)"></i>Veterinaria prospecto</span>
  <span>Puntos medianos = locales prospectados (rojo Bokato, gris resto)</span>
  <span><i class="dot" style="--c:#fff;--s:#141a22"></i>Borde grueso = distribuidor directo (Caylo, Nutrasur, G. Espejo)</span>
  <span>Punto chico = sucursal según la web</span><span>Borde punteado = ubicación aproximada (centro de la comuna)</span>
@@ -483,7 +484,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     activo: "#1d5fd1",
     dormido: "#d7192f",
     perdido: "#9aa1aa",
-    dist: "#ffd60a"
+    dist: "#ffd60a",
+    vet: "#14a085"
   };
   var CODR = {
     2: "Antofagasta",
@@ -546,7 +548,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   if (TV) document.body.classList.add("tv", "solo");
   var st = {
     vend: "Todos",
-    cats: new Set(["activo", "dormido", "perdido", "dist"]),
+    cats: new Set(["activo", "dormido", "perdido", "dist", "vet"]),
     q: "",
     choro: true,
     view: "chile",
@@ -806,6 +808,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         activo: "Cliente Ancestral",
         dormido: "Vende Bokato",
         perdido: "Prospecto",
+        vet: "Veterinaria prospecto",
         dist: "V\xEDa distribuidor"
       }[p.cat];
       if (p.t === "p") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:').concat(COL[p.cat], '">').concat(p.cat === "dormido" ? "Vende " + esc(p.mk || "Bokato") + " \xB7 sin Ancestral" : "Prospecto \xB7 sin Bokato ni Ancestral", "</span><dl><dt>Tipo</dt><dd>").concat(esc(p.tp), "</dd><dt>Direcci\xF3n</dt><dd>").concat(esc(p.d)).concat(p.ap ? " <i>(aprox., centro de la comuna)</i>" : "", "</dd><dt>Comuna</dt><dd>").concat(esc(p.cm), "</dd>").concat(p.tel ? '<dt>Tel\xE9fono</dt><dd class="nw">'.concat(esc(p.tel), "</dd>") : "").concat(p.url ? '<dt>Web</dt><dd><a href="'.concat(esc(p.url), '" target="_blank" rel="noopener">').concat(esc(p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 40)), "</a></dd>") : "").concat(p.mk && p.cat !== "dormido" ? "<dt>Vende</dt><dd>".concat(esc(p.mk), "</dd>") : "", '</dl><p class="note">Fuente: ').concat(esc(p.f)).concat(p.vf ? " \xB7 verificado en Google (03-12-2026)" : "", "</p></div>");
@@ -831,6 +834,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
     var ORDER = {
       perdido: 0,
+      vet: 0,
       dormido: 1,
       dist: 2,
       activo: 3
@@ -896,7 +900,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       $("k-act").textContent = n("activo");
       $("k-dor").textContent = n("dormido");
       $("k-per").textContent = n("perdido");
-      $("k-dis").textContent = Y.length;
+      $("k-dis").textContent = n("vet");
       var R = {};
       var _iterator10 = _createForOfIteratorHelper(C2.concat(Y), true),
         _step10;
@@ -907,6 +911,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
             activo: 0,
             dormido: 0,
             perdido: 0,
+            vet: 0,
             dist: 0
           })[p.cat]++;
         }
@@ -918,7 +923,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       $("treg").tBodies[0].innerHTML = ORD.filter(function (r) {
         return R[r];
       }).map(function (r) {
-        return '<tr class="click" data-r="'.concat(esc(r), '"><td>').concat(esc(r), "</td>").concat(["activo", "dormido", "perdido", "dist"].map(function (c) {
+        return '<tr class="click" data-r="'.concat(esc(r), '"><td>').concat(esc(r), "</td>").concat(["activo", "dormido", "perdido", "vet"].map(function (c) {
           return "<td>".concat(R[r][c] || "", "</td>");
         }).join(""), "</tr>");
       }).join("") || '<tr><td colspan="5">Sin puntos con estos filtros</td></tr>';
@@ -1373,7 +1378,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
           }).length;
         };
       $("rt-h").textContent = TIT(st.reg);
-      $("rt-p").innerHTML = [["activo", "cliente", "clientes"], ["dormido", "con Bokato", "con Bokato"], ["perdido", "prospecto", "prospectos"]].filter(function (_ref12) {
+      $("rt-p").innerHTML = [["activo", "cliente", "clientes"], ["dormido", "con Bokato", "con Bokato"], ["perdido", "pet shop", "pet shops"], ["vet", "veterinaria", "veterinarias"]].filter(function (_ref12) {
         var _ref13 = _maybeArrayLike(_slicedToArray, _ref12, 1),
           c = _ref13[0];
         return n(c);
