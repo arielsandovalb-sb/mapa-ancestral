@@ -580,6 +580,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     } finally {
       _iterator7.f();
     }
+    for (var i = P.length - 1; i >= 0; i--) if (P[i].oc && P[i].cat !== "activo") P.splice(i, 1);
     var map = L.map("map", {
       preferCanvas: !TV,
       zoomSnap: 0.25,
