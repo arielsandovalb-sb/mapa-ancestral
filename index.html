@@ -162,6 +162,7 @@ body.tv #tvstamp b{color:#141a22}
  <button class="chip" data-cat="vet" aria-pressed="true"><i class="dot" style="--c:var(--vet)"></i>Veterinarias</button>
  <button class="chip" data-cat="visit" aria-pressed="true"><i class="dot" style="--c:var(--vis)"></i>Visitados</button>
  <button class="chip" data-cat="dist" aria-pressed="true" hidden><i class="dot" style="--c:var(--dis);--s:var(--disS)"></i>Vía distribuidor</button>
+ <span class="prs" style="display:inline-flex;gap:4px;align-items:center;font-size:.85em" aria-label="Prioridad de prospectos" title="A: cumple 2 o 3 de: 10+ reseñas en Google, web activa, vende Bokato o Pet Family · B: cumple 1 · C: ninguno">Prioridad <button class="chip" data-pr="A" aria-pressed="true">A</button><button class="chip" data-pr="B" aria-pressed="true">B</button><button class="chip" data-pr="C" aria-pressed="true">C</button></span>
  <button class="chip" id="choro" aria-pressed="true">Color por comuna</button>
  <input id="q" class="grow" type="search" placeholder="Buscar cliente, tienda o comuna" aria-label="Buscar">
  <button id="solo" aria-pressed="false" title="Ver solo el mapa a pantalla completa (Esc para volver)">Solo mapa</button>
@@ -626,6 +627,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   var st = {
     vend: "Todos",
     cats: new Set(["activo", "dormido", "perdido", "dist", "vet", "visit"]),
+    prs: new Set(["A", "B", "C"]),
     q: "",
     choro: true,
     view: "chile",
@@ -904,7 +906,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         visit: "Prospecto visitado",
         dist: "V\xEDa distribuidor"
       }[p.cat];
-      if (p.t === "p") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:').concat(COL[p.cat], '">').concat(p.cat === "visit" ? "Visitado por ventas \xB7 sin compra" : p.cat === "dormido" ? "Vende " + esc(p.mk || "Bokato") + " \xB7 sin Ancestral" : "Prospecto \xB7 sin Bokato ni Ancestral", "</span><dl>").concat(p.cat === "visit" ? "<dt>Visita</dt><dd>".concat(esc(p.vu)).concat(p.vfe ? " \xB7 " + p.vfe.split("-").reverse().join("-") : "", "</dd>").concat(p.vst ? "<dt>Etapa CRM</dt><dd>".concat(esc(p.vst), "</dd>") : "") : "", "<dt>Tipo</dt><dd>").concat(esc(p.tp), "</dd><dt>Direcci\xF3n</dt><dd>").concat(esc(p.d)).concat(p.ap ? " <i>(aprox., centro de la comuna)</i>" : "", "</dd><dt>Comuna</dt><dd>").concat(esc(p.cm), "</dd>").concat(p.tel ? '<dt>Tel\xE9fono</dt><dd class="nw">'.concat(esc(p.tel), "</dd>") : "").concat(p.url ? '<dt>Web</dt><dd><a href="'.concat(esc(p.url), '" target="_blank" rel="noopener">').concat(esc(p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 40)), "</a></dd>") : "").concat(p.mk && p.cat !== "dormido" ? "<dt>Vende</dt><dd>".concat(esc(p.mk), "</dd>") : "", '</dl><p class="note">Fuente: ').concat(esc(p.f)).concat(p.vf ? " \xB7 verificado en Google (03-12-2026)" : "", "</p></div>");
+      if (p.t === "p") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:').concat(COL[p.cat], '">').concat(p.cat === "visit" ? "Visitado por ventas \xB7 sin compra" : p.cat === "dormido" ? "Vende " + esc(p.mk || "Bokato") + " \xB7 sin Ancestral" : "Prospecto \xB7 sin Bokato ni Ancestral", "</span><dl>").concat(p.cat === "visit" ? "<dt>Visita</dt><dd>".concat(esc(p.vu)).concat(p.vfe ? " \xB7 " + p.vfe.split("-").reverse().join("-") : "", "</dd>").concat(p.vst ? "<dt>Etapa CRM</dt><dd>".concat(esc(p.vst), "</dd>") : "") : "", "<dt>Tipo</dt><dd>").concat(esc(p.tp), "</dd>").concat(p.pr ? "<dt>Prioridad</dt><dd><b>".concat(p.pr, "</b>").concat(p.rs != null ? " \xB7 " + p.rs + " rese\xF1as en Google" : "").concat(p.wb ? " \xB7 web activa" : "").concat(p.cat === "dormido" || /Pet Family/.test(p.mk || "") ? " \xB7 vende competencia" : "", "</dd>") : "", "<dt>Direcci\xF3n</dt><dd>").concat(esc(p.d)).concat(p.ap ? " <i>(aprox., centro de la comuna)</i>" : "", "</dd><dt>Comuna</dt><dd>").concat(esc(p.cm), "</dd>").concat(p.tel ? '<dt>Tel\xE9fono</dt><dd class="nw">'.concat(esc(p.tel), "</dd>") : "").concat(p.url ? '<dt>Web</dt><dd><a href="'.concat(esc(p.url), '" target="_blank" rel="noopener">').concat(esc(p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 40)), "</a></dd>") : "").concat(p.mk && p.cat !== "dormido" ? "<dt>Vende</dt><dd>".concat(esc(p.mk), "</dd>") : "", '</dl><p class="note">Fuente: ').concat(esc(p.f)).concat(p.vf ? " \xB7 verificado en Google (03-12-2026)" : "", "</p></div>");
       if (p.t === "y") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:#ffd60a">Compra a un distribuidor \xB7 no es cliente directo</span><dl><dt>Direcci\xF3n</dt><dd>').concat(esc(p.d), "</dd><dt>Regi\xF3n</dt><dd>").concat(esc(p.r), "</dd>").concat(p.s ? "<dt>Web/IG</dt><dd>".concat(esc(p.s), "</dd>") : "", '</dl><p class="note">Aparece en ancestralpetfood.cl/donde-comprar y no cruza con la cartera de Odoo.</p></div>');
       if (p.t === "s") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:').concat(COL[p.cat], '">').concat(lab, " \xB7 sucursal</span><dl><dt>Cliente Odoo</dt><dd>").concat(esc(p.m), "</dd><dt>Direcci\xF3n</dt><dd>").concat(esc(p.d), "</dd><dt>Vendedor</dt><dd>").concat(esc(p.v), '</dd></dl><p class="note">Sucursal seg\xFAn la web de Ancestral; el estado es el del cliente.</p></div>');
       return '<div class="pp"><h3>'.concat(esc(p.n), "</h3>").concat(p.m ? '<div class="note">'.concat(esc(p.m), "</div>") : "", '<span class="tag" style="--c:').concat(COL[p.cat], '">').concat(lab).concat(p.ex ? " \xB7 ex cliente" : "", " \xB7 ").concat(esc(p.est), "</span>").concat(p.dist ? ' <span class="tag" style="--c:#141a22">Distribuidor directo</span>' : "", "\n      <dl><dt>Vendedor</dt><dd>").concat(esc(p.v), "</dd><dt>Direcci\xF3n</dt><dd>").concat(esc(p.d)).concat(p.ap ? " <i>(aprox.)</i>" : "", '</dd>\n      <dt>\xDAltima entrega</dt><dd><span class="nw">').concat(fdate(p.u), "</span> (hace ").concat(p.dd, " d\xEDas)</dd><dt>Compra cada</dt><dd>").concat(p.cy, " d\xEDas").concat(p.nc === 1 ? " (cliente nuevo)" : "", '</dd>\n      <dt>Venta 12 meses</dt><dd><span class="nw">').concat(clp(p.v12), "</span> \xB7 ").concat(p.p12, ' pedidos</dd><dt>Cliente desde</dt><dd class="nw">').concat(fdate(p.pr), "</dd>\n      ").concat(p.pe ? "<dt>Por entregar</dt><dd>".concat(esc(p.pe), "</dd>") : "", "</dl>").concat(p.nb ? '<p class="motivo"><b>Motivo de t\xE9rmino:</b> '.concat(esc(p.nb), "</p>") : "").concat(p.nt ? '<p class="nventas"><b>Nota de ventas:</b> '.concat(esc(p.nt), "</p>") : "", "</div>");
@@ -917,6 +919,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
     function base(p) {
       if (!st.cats.has(p.cat)) return false;
+      if (p.t === "p" && p.cat !== "visit" && p.pr && !st.prs.has(p.pr)) return false;
       if (st.vend !== "Todos" && p.t !== "y" && p.v !== st.vend) return false;
       if (st.vend !== "Todos" && p.t === "y") return false;
       if (st.q) {
@@ -1138,6 +1141,14 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         padding: [10, 10]
       });
     }
+    document.querySelectorAll(".chip[data-pr]").forEach(function (b) {
+      return b.addEventListener("click", function () {
+        var c = b.dataset.pr;
+        st.prs.has(c) ? st.prs.delete(c) : st.prs.add(c);
+        b.setAttribute("aria-pressed", st.prs.has(c));
+        draw();
+      });
+    });
     document.querySelectorAll(".chip[data-cat]").forEach(function (b) {
       return b.addEventListener("click", function () {
         var c = b.dataset.cat;
