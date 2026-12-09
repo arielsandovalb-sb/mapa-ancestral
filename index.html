@@ -195,7 +195,7 @@ body.tv #tvstamp b{color:#141a22}
  </aside>
 </div>
 <div class="legend">
- <span><i class="dot" style="--c:var(--act)"></i>Cliente Ancestral (activo o vía distribuidor)</span><span><i class="dot" style="--c:var(--dor)"></i>Vende Bokato, sin Ancestral</span><span><i class="dot" style="--c:var(--per)"></i>Pet shop prospecto o ex cliente (sin Bokato ni Ancestral)</span><span><i class="dot" style="--c:var(--vet)"></i>Veterinaria prospecto</span><span><i class="dot" style="--c:var(--vis)"></i>Prospecto visitado por ventas (CRM)</span>
+ <span><i class="dot" style="--c:var(--act)"></i>Cliente Ancestral (activo o vía distribuidor)</span><span><i class="dot" style="--c:var(--dor)"></i>Vende Bokato, sin Ancestral</span><span><i class="dot" style="--c:var(--per)"></i>Pet shop prospecto o ex cliente (sin Bokato ni Ancestral)</span><span><i class="dot" style="--c:var(--vet)"></i>Veterinaria prospecto</span><span><i class="dot" style="--c:var(--vis)"></i>Visitado por ventas, sin compra (CRM)</span>
  <span>Puntos medianos = locales prospectados (rojo Bokato, gris resto)</span>
  <span><i class="dot" style="--c:#fff;--s:#141a22"></i>Borde grueso = distribuidor directo (Caylo, Nutrasur, G. Espejo)</span>
  <span>Punto chico = sucursal según la web</span><span>Borde punteado = ubicación aproximada (centro de la comuna)</span>
@@ -370,29 +370,29 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         _step2;
       try {
         for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-          var _p = _step2.value;
-          var c = by.get(_p.id);
+          var _p2 = _step2.value;
+          var c = by.get(_p2.id);
           if (!c) continue;
-          if (_p.t === "c") {
-            var nb = _p.nb;
-            var _iterator6 = _createForOfIteratorHelper(LIVE, true),
-              _step6;
+          if (_p2.t === "c") {
+            var nb = _p2.nb;
+            var _iterator7 = _createForOfIteratorHelper(LIVE, true),
+              _step7;
             try {
-              for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
-                var f = _step6.value;
-                if (f in c) _p[f] = c[f];
+              for (_iterator7.s(); !(_step7 = _iterator7.n()).done;) {
+                var f = _step7.value;
+                if (f in c) _p2[f] = c[f];
               }
             } catch (err) {
-              _iterator6.e(err);
+              _iterator7.e(err);
             } finally {
-              _iterator6.f();
+              _iterator7.f();
             }
-            if (c.nb && nb) _p.nb = nb;
-            seen.add(_p.id);
-          } else if (_p.t === "s") {
-            _p.cat = c.cat;
-            if ("est" in c) _p.est = c.est;
-            _p.v = c.v;
+            if (c.nb && nb) _p2.nb = nb;
+            seen.add(_p2.id);
+          } else if (_p2.t === "s") {
+            _p2.cat = c.cat;
+            if ("est" in c) _p2.est = c.est;
+            _p2.v = c.v;
           }
         }
       } catch (err) {
@@ -453,46 +453,99 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
           var _c2 = _step5.value;
           if (seen.has(_c2.id)) continue;
-          var l = void 0,
-            la = _c2.la,
-            lo = _c2.lo,
-            ap = false;
-          if (la && lo && la < -17 && la > -56 && lo < -66 && lo > -76) l = enComuna(la, lo);else if (l = LK.get(kk(_c2.cmo))) {
+          var _l2 = void 0,
+            _la = _c2.la,
+            _lo = _c2.lo,
+            _ap = false;
+          if (_la && _lo && _la < -17 && _la > -56 && _lo < -66 && _lo > -76) _l2 = enComuna(_la, _lo);else if (_l2 = LK.get(kk(_c2.cmo))) {
             i++;
-            la = l[1] + (i * 37 % 11 - 5) * 2e-3;
-            lo = l[2] + (i * 53 % 11 - 5) * 2e-3;
-            ap = true;
+            _la = _l2[1] + (i * 37 % 11 - 5) * 2e-3;
+            _lo = _l2[2] + (i * 53 % 11 - 5) * 2e-3;
+            _ap = true;
           } else continue;
-          var _p2 = {
+          var _p3 = {
             t: "c",
             id: _c2.id,
             m: "",
             d: _c2.d || "",
-            r: CODR[l[7]] || "",
-            cm: l[0],
-            lat: la,
-            lon: lo,
-            ap: ap,
+            r: CODR[_l2[7]] || "",
+            cm: _l2[0],
+            lat: _la,
+            lon: _lo,
+            ap: _ap,
             web: false
           };
-          var _iterator7 = _createForOfIteratorHelper(LIVE, true),
-            _step7;
+          var _iterator8 = _createForOfIteratorHelper(LIVE, true),
+            _step8;
           try {
-            for (_iterator7.s(); !(_step7 = _iterator7.n()).done;) {
-              var _f = _step7.value;
-              if (_f in _c2) _p2[_f] = _c2[_f];
+            for (_iterator8.s(); !(_step8 = _iterator8.n()).done;) {
+              var _f = _step8.value;
+              if (_f in _c2) _p3[_f] = _c2[_f];
             }
           } catch (err) {
-            _iterator7.e(err);
+            _iterator8.e(err);
           } finally {
-            _iterator7.f();
+            _iterator8.f();
           }
-          data.puntos.push(_p2);
+          data.puntos.push(_p3);
         }
       } catch (err) {
         _iterator5.e(err);
       } finally {
         _iterator5.f();
+      }
+      if (E.pros) {
+        var cov = new Set();
+        var _iterator6 = _createForOfIteratorHelper(data.puntos, true),
+          _step6;
+        try {
+          for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
+            var _p = _step6.value;
+            if (_p.oid && E.pros[_p.oid]) cov.add(JSON.stringify(E.pros[_p.oid]));
+          }
+        } catch (err) {
+          _iterator6.e(err);
+        } finally {
+          _iterator6.f();
+        }
+        var j = 0;
+        for (var k in E.pros) {
+          var _s2 = E.pros[k];
+          if (typeof _s2 === "string" || _s2[0] !== "v") continue;
+          var sk = JSON.stringify(_s2);
+          if (cov.has(sk)) continue;
+          cov.add(sk);
+          var la = _s2[6],
+            lo = _s2[7],
+            ap = false,
+            l = null;
+          if (la && lo && la < -17 && la > -56 && lo < -66 && lo > -76) l = enComuna(la, lo);else if (l = LK.get(kk(_s2[5] || ""))) {
+            j++;
+            la = l[1] + (j * 41 % 11 - 5) * 2e-3;
+            lo = l[2] + (j * 29 % 11 - 5) * 2e-3;
+            ap = true;
+          }
+          if (!l) continue;
+          data.puntos.push({
+            t: "p",
+            id: "crm" + k,
+            oid: +k,
+            n: _s2[4] || "Local visitado",
+            d: "",
+            cm: l[0],
+            r: CODR[l[7]] || "",
+            lat: la,
+            lon: lo,
+            ap: ap,
+            cat: "perdido",
+            tp: "Oportunidad en el CRM",
+            f: "CRM de Odoo (sin compra)",
+            vs: "v",
+            vst: _s2[1] || "",
+            vfe: _s2[2] || "",
+            vu: _s2[3] || ""
+          });
+        }
       }
       data.hoy = E.hoy;
       data.generado = E.generado;
@@ -591,35 +644,35 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       regiones = _ref.regiones,
       hab = _ref.hab;
     var P = data.puntos;
-    var _iterator8 = _createForOfIteratorHelper(P, true),
-      _step8;
+    var _iterator9 = _createForOfIteratorHelper(P, true),
+      _step9;
     try {
-      for (_iterator8.s(); !(_step8 = _iterator8.n()).done;) {
-        var p = _step8.value;
+      for (_iterator9.s(); !(_step9 = _iterator9.n()).done;) {
+        var p = _step9.value;
         if (p.t === "y") p.cat = "activo";else if ((p.t === "c" || p.t === "s") && p.cat !== "activo") {
           p.ex = p.cat;
           p.cat = p.bk ? "dormido" : "perdido";
         }
       }
     } catch (err) {
-      _iterator8.e(err);
-    } finally {
-      _iterator8.f();
-    }
-    var _iterator9 = _createForOfIteratorHelper(P, true),
-      _step9;
-    try {
-      for (_iterator9.s(); !(_step9 = _iterator9.n()).done;) {
-        var _p4 = _step9.value;
-        if (_p4.t === "p" && _p4.vs === "v") {
-          _p4.c0 = _p4.cat;
-          _p4.cat = "visit";
-        }
-      }
-    } catch (err) {
       _iterator9.e(err);
     } finally {
       _iterator9.f();
+    }
+    var _iterator0 = _createForOfIteratorHelper(P, true),
+      _step0;
+    try {
+      for (_iterator0.s(); !(_step0 = _iterator0.n()).done;) {
+        var _p5 = _step0.value;
+        if (_p5.t === "p" && _p5.vs === "v") {
+          _p5.c0 = _p5.cat;
+          _p5.cat = "visit";
+        }
+      }
+    } catch (err) {
+      _iterator0.e(err);
+    } finally {
+      _iterator0.f();
     }
     for (var i = P.length - 1; i >= 0; i--) if (P[i].oc && P[i].cat !== "activo" || P[i].vs === "x" || P[i].vs === "w") P.splice(i, 1);
     var map = L.map("map", {
@@ -685,30 +738,30 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       var b = L.latLngBounds([]);
       var g = f.geometry,
         polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
-      var _iterator0 = _createForOfIteratorHelper(polys, true),
-        _step0;
+      var _iterator1 = _createForOfIteratorHelper(polys, true),
+        _step1;
       try {
-        for (_iterator0.s(); !(_step0 = _iterator0.n()).done;) {
-          var poly = _step0.value;
-          var _iterator1 = _createForOfIteratorHelper(poly[0], true),
-            _step1;
+        for (_iterator1.s(); !(_step1 = _iterator1.n()).done;) {
+          var poly = _step1.value;
+          var _iterator10 = _createForOfIteratorHelper(poly[0], true),
+            _step10;
           try {
-            for (_iterator1.s(); !(_step1 = _iterator1.n()).done;) {
-              var _step1$value = _maybeArrayLike(_slicedToArray, _step1.value, 2),
-                x = _step1$value[0],
-                y = _step1$value[1];
+            for (_iterator10.s(); !(_step10 = _iterator10.n()).done;) {
+              var _step10$value = _maybeArrayLike(_slicedToArray, _step10.value, 2),
+                x = _step10$value[0],
+                y = _step10$value[1];
               if (x > -76 && y > -56.5) b.extend([y, x]);
             }
           } catch (err) {
-            _iterator1.e(err);
+            _iterator10.e(err);
           } finally {
-            _iterator1.f();
+            _iterator10.f();
           }
         }
       } catch (err) {
-        _iterator0.e(err);
+        _iterator1.e(err);
       } finally {
-        _iterator0.f();
+        _iterator1.f();
       }
       return b;
     };
@@ -807,11 +860,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     })).addTo(map);
     function updLabels() {
       var reg = st.view === "por-region" ? st.reg : null;
-      var _iterator10 = _createForOfIteratorHelper(LABS, true),
-        _step10;
+      var _iterator11 = _createForOfIteratorHelper(LABS, true),
+        _step11;
       try {
-        for (_iterator10.s(); !(_step10 = _iterator10.n()).done;) {
-          var x = _step10.value;
+        for (_iterator11.s(); !(_step11 = _iterator11.n()).done;) {
+          var x = _step11.value;
           var el = x.m.getElement();
           if (!el) continue;
           var on = !!reg && (reg === "Gran Santiago" ? GSK.has(kk(x.n)) : CODR[x.cr] === reg);
@@ -823,9 +876,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
           el.style.display = on ? "" : "none";
         }
       } catch (err) {
-        _iterator10.e(err);
+        _iterator11.e(err);
       } finally {
-        _iterator10.f();
+        _iterator11.f();
       }
     }
     map.on("zoomend", updLabels);
@@ -851,7 +904,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         visit: "Prospecto visitado",
         dist: "V\xEDa distribuidor"
       }[p.cat];
-      if (p.t === "p") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:').concat(COL[p.cat], '">').concat(p.cat === "visit" ? "Visitado por ventas \xB7 sin Ancestral" : p.cat === "dormido" ? "Vende " + esc(p.mk || "Bokato") + " \xB7 sin Ancestral" : "Prospecto \xB7 sin Bokato ni Ancestral", "</span><dl>").concat(p.cat === "visit" ? "<dt>Visita</dt><dd>".concat(esc(p.vu)).concat(p.vfe ? " \xB7 " + p.vfe.split("-").reverse().join("-") : "", "</dd>").concat(p.vst ? "<dt>Etapa CRM</dt><dd>".concat(esc(p.vst), "</dd>") : "") : "", "<dt>Tipo</dt><dd>").concat(esc(p.tp), "</dd><dt>Direcci\xF3n</dt><dd>").concat(esc(p.d)).concat(p.ap ? " <i>(aprox., centro de la comuna)</i>" : "", "</dd><dt>Comuna</dt><dd>").concat(esc(p.cm), "</dd>").concat(p.tel ? '<dt>Tel\xE9fono</dt><dd class="nw">'.concat(esc(p.tel), "</dd>") : "").concat(p.url ? '<dt>Web</dt><dd><a href="'.concat(esc(p.url), '" target="_blank" rel="noopener">').concat(esc(p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 40)), "</a></dd>") : "").concat(p.mk && p.cat !== "dormido" ? "<dt>Vende</dt><dd>".concat(esc(p.mk), "</dd>") : "", '</dl><p class="note">Fuente: ').concat(esc(p.f)).concat(p.vf ? " \xB7 verificado en Google (03-12-2026)" : "", "</p></div>");
+      if (p.t === "p") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:').concat(COL[p.cat], '">').concat(p.cat === "visit" ? "Visitado por ventas \xB7 sin compra" : p.cat === "dormido" ? "Vende " + esc(p.mk || "Bokato") + " \xB7 sin Ancestral" : "Prospecto \xB7 sin Bokato ni Ancestral", "</span><dl>").concat(p.cat === "visit" ? "<dt>Visita</dt><dd>".concat(esc(p.vu)).concat(p.vfe ? " \xB7 " + p.vfe.split("-").reverse().join("-") : "", "</dd>").concat(p.vst ? "<dt>Etapa CRM</dt><dd>".concat(esc(p.vst), "</dd>") : "") : "", "<dt>Tipo</dt><dd>").concat(esc(p.tp), "</dd><dt>Direcci\xF3n</dt><dd>").concat(esc(p.d)).concat(p.ap ? " <i>(aprox., centro de la comuna)</i>" : "", "</dd><dt>Comuna</dt><dd>").concat(esc(p.cm), "</dd>").concat(p.tel ? '<dt>Tel\xE9fono</dt><dd class="nw">'.concat(esc(p.tel), "</dd>") : "").concat(p.url ? '<dt>Web</dt><dd><a href="'.concat(esc(p.url), '" target="_blank" rel="noopener">').concat(esc(p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 40)), "</a></dd>") : "").concat(p.mk && p.cat !== "dormido" ? "<dt>Vende</dt><dd>".concat(esc(p.mk), "</dd>") : "", '</dl><p class="note">Fuente: ').concat(esc(p.f)).concat(p.vf ? " \xB7 verificado en Google (03-12-2026)" : "", "</p></div>");
       if (p.t === "y") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:#ffd60a">Compra a un distribuidor \xB7 no es cliente directo</span><dl><dt>Direcci\xF3n</dt><dd>').concat(esc(p.d), "</dd><dt>Regi\xF3n</dt><dd>").concat(esc(p.r), "</dd>").concat(p.s ? "<dt>Web/IG</dt><dd>".concat(esc(p.s), "</dd>") : "", '</dl><p class="note">Aparece en ancestralpetfood.cl/donde-comprar y no cruza con la cartera de Odoo.</p></div>');
       if (p.t === "s") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:').concat(COL[p.cat], '">').concat(lab, " \xB7 sucursal</span><dl><dt>Cliente Odoo</dt><dd>").concat(esc(p.m), "</dd><dt>Direcci\xF3n</dt><dd>").concat(esc(p.d), "</dd><dt>Vendedor</dt><dd>").concat(esc(p.v), '</dd></dl><p class="note">Sucursal seg\xFAn la web de Ancestral; el estado es el del cliente.</p></div>');
       return '<div class="pp"><h3>'.concat(esc(p.n), "</h3>").concat(p.m ? '<div class="note">'.concat(esc(p.m), "</div>") : "", '<span class="tag" style="--c:').concat(COL[p.cat], '">').concat(lab).concat(p.ex ? " \xB7 ex cliente" : "", " \xB7 ").concat(esc(p.est), "</span>").concat(p.dist ? ' <span class="tag" style="--c:#141a22">Distribuidor directo</span>' : "", "\n      <dl><dt>Vendedor</dt><dd>").concat(esc(p.v), "</dd><dt>Direcci\xF3n</dt><dd>").concat(esc(p.d)).concat(p.ap ? " <i>(aprox.)</i>" : "", '</dd>\n      <dt>\xDAltima entrega</dt><dd><span class="nw">').concat(fdate(p.u), "</span> (hace ").concat(p.dd, " d\xEDas)</dd><dt>Compra cada</dt><dd>").concat(p.cy, " d\xEDas").concat(p.nc === 1 ? " (cliente nuevo)" : "", '</dd>\n      <dt>Venta 12 meses</dt><dd><span class="nw">').concat(clp(p.v12), "</span> \xB7 ").concat(p.p12, ' pedidos</dd><dt>Cliente desde</dt><dd class="nw">').concat(fdate(p.pr), "</dd>\n      ").concat(p.pe ? "<dt>Por entregar</dt><dd>".concat(esc(p.pe), "</dd>") : "", "</dl>").concat(p.nb ? '<p class="motivo"><b>Motivo de t\xE9rmino:</b> '.concat(esc(p.nb), "</p>") : "").concat(p.nt ? '<p class="nventas"><b>Nota de ventas:</b> '.concat(esc(p.nt), "</p>") : "", "</div>");
@@ -885,11 +938,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       var V = P.filter(visible).sort(function (a, b) {
         return ORDER[a.cat] - ORDER[b.cat];
       });
-      var _iterator11 = _createForOfIteratorHelper(V, true),
-        _step11;
+      var _iterator12 = _createForOfIteratorHelper(V, true),
+        _step12;
       try {
         var _loop = function _loop() {
-          var p = _step11.value;
+          var p = _step12.value;
           var m = L.circleMarker([p.lat, p.lon], {
             radius: TVS * (p.t === "p" ? p.cat === "visit" ? 5.4 : p.cat === "dormido" ? 4.6 : 3.4 : p.t === "s" ? 4 : p.dist ? 9 : 6.5),
             color: p.dist ? "#141a22" : p.cat === "visit" ? "#5c4300" : "#ffffff",
@@ -914,13 +967,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
           }
           pts.addLayer(m);
         };
-        for (_iterator11.s(); !(_step11 = _iterator11.n()).done;) {
+        for (_iterator12.s(); !(_step12 = _iterator12.n()).done;) {
           _loop();
         }
       } catch (err) {
-        _iterator11.e(err);
+        _iterator12.e(err);
       } finally {
-        _iterator11.f();
+        _iterator12.f();
       }
       summary(V);
       choro();
@@ -943,11 +996,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       $("k-per").textContent = n("perdido");
       $("k-dis").textContent = n("vet");
       var R = {};
-      var _iterator12 = _createForOfIteratorHelper(C2.concat(Y), true),
-        _step12;
+      var _iterator13 = _createForOfIteratorHelper(C2.concat(Y), true),
+        _step13;
       try {
-        for (_iterator12.s(); !(_step12 = _iterator12.n()).done;) {
-          var p = _step12.value;
+        for (_iterator13.s(); !(_step13 = _iterator13.n()).done;) {
+          var p = _step13.value;
           ((_b = R[_a = p.r]) != null ? _b : R[_a] = {
             activo: 0,
             dormido: 0,
@@ -958,9 +1011,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
           })[p.cat]++;
         }
       } catch (err) {
-        _iterator12.e(err);
+        _iterator13.e(err);
       } finally {
-        _iterator12.f();
+        _iterator13.f();
       }
       $("treg").tBodies[0].innerHTML = ORD.filter(function (r) {
         return R[r];
@@ -973,23 +1026,23 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       var RC = st.view === "por-region" && !GSv && st.reg !== "Chile" ? st.reg : "Metropolitana";
       $("tcom-h").textContent = "Comunas ".concat(GSv ? "del Gran Santiago" : RC === "Metropolitana" ? "RM" : "de " + RC, " con m\xE1s locales sin Ancestral");
       var M = {};
-      var _iterator13 = _createForOfIteratorHelper(C2.filter(function (p2) {
+      var _iterator14 = _createForOfIteratorHelper(C2.filter(function (p2) {
           return p2.r === RC;
         }), true),
-        _step13;
+        _step14;
       try {
-        for (_iterator13.s(); !(_step13 = _iterator13.n()).done;) {
-          var _p3 = _step13.value;
-          var o = (_d = M[_c = _p3.cm]) != null ? _d : M[_c] = {
+        for (_iterator14.s(); !(_step14 = _iterator14.n()).done;) {
+          var _p4 = _step14.value;
+          var o = (_d = M[_c = _p4.cm]) != null ? _d : M[_c] = {
             a: 0,
             l: 0
           };
-          _p3.cat === "activo" ? o.a++ : o.l++;
+          _p4.cat === "activo" ? o.a++ : o.l++;
         }
       } catch (err) {
-        _iterator13.e(err);
+        _iterator14.e(err);
       } finally {
-        _iterator13.f();
+        _iterator14.f();
       }
       $("tcom").tBodies[0].innerHTML = Object.entries(M).filter(function (_ref4) {
         var _ref5 = _maybeArrayLike(_slicedToArray, _ref4, 2),
@@ -1043,20 +1096,20 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       var A = {},
         Lo = {},
         Y = {};
-      var _iterator14 = _createForOfIteratorHelper(P.filter(visible), true),
-        _step14;
+      var _iterator15 = _createForOfIteratorHelper(P.filter(visible), true),
+        _step15;
       try {
-        for (_iterator14.s(); !(_step14 = _iterator14.n()).done;) {
-          var p = _step14.value;
+        for (_iterator15.s(); !(_step15 = _iterator15.n()).done;) {
+          var p = _step15.value;
           var c = kk(p.cm);
           if (p.t === "c" || p.t === "y") {
             p.cat === "activo" ? A[c] = (A[c] || 0) + 1 : Lo[c] = (Lo[c] || 0) + 1;
           }
         }
       } catch (err) {
-        _iterator14.e(err);
+        _iterator15.e(err);
       } finally {
-        _iterator14.f();
+        _iterator15.f();
       }
       comLayer.eachLayer(function (l) {
         var c = kk(l.feature.properties.Comuna);
@@ -1268,11 +1321,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         return p.t === "c" && st.cats.has(p.cat) && (st.view !== "por-region" || inReg(p, st.reg)) && (!st.q || kk([p.n, p.m, p.d, p.cm, p.r, p.nb, p.nt].join(" ")).includes(kk(st.q)));
       });
       var M = {};
-      var _iterator15 = _createForOfIteratorHelper(V, true),
-        _step15;
+      var _iterator16 = _createForOfIteratorHelper(V, true),
+        _step16;
       try {
-        for (_iterator15.s(); !(_step15 = _iterator15.n()).done;) {
-          var p = _step15.value;
+        for (_iterator16.s(); !(_step16 = _iterator16.n()).done;) {
+          var p = _step16.value;
           var o = (_b = M[_a = p.v]) != null ? _b : M[_a] = {
             activo: 0,
             dormido: 0,
@@ -1281,9 +1334,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
           o[p.cat]++;
         }
       } catch (err) {
-        _iterator15.e(err);
+        _iterator16.e(err);
       } finally {
-        _iterator15.f();
+        _iterator16.f();
       }
       var rows = Object.entries(M).sort(function (a, b) {
         return a[0].startsWith("Sin") - b[0].startsWith("Sin") || b[1].activo - a[1].activo || b[1].perdido - a[1].perdido;
