@@ -909,6 +909,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       if (p.t === "p") return '<div class="pp"><h3>'.concat(esc(p.n), '</h3><span class="tag" style="--c:').concat(COL[p.cat], '">').concat(p.cat === "visit" ? "Visitado por ventas \xB7 sin compra" : p.cat === "dormido" ? "Vende " + esc(p.mk || "Bokato") + " \xB7 sin Ancestral" : "Prospecto \xB7 sin Bokato ni Ancestral", "</span><dl>").concat(p.cat === "visit" ? "<dt>Visita</dt><dd>".concat(esc(p.vu)).concat(p.vfe ? " \xB7 " + p.vfe.split("-").reverse().join("-") : "", "</dd>").concat(p.vst ? "<dt>Etapa CRM</dt><dd>".concat(esc(p.vst), "</dd>") : "") : "", "<dt>Tipo</dt><dd>").concat(esc(p.tp), "</dd>").concat(p.pr ? "<dt>Prioridad</dt><dd><b>".concat(p.pr, "</b>").concat(p.rs != null ? " \xB7 " + p.rs + " rese\xF1as en Google" : "").concat(p.wb ? " \xB7 web activa" : "").concat(p.cat === "dormido" || /Pet Family/.test(p.mk || "") ? " \xB7 vende competencia" : "", "</dd>") : "").concat(p.va ? "<dt>Vende alimento</dt><dd>".concat({
         b: "S\xED \xB7 vende Bokato o Pet Family",
         r: "S\xED \xB7 rese\xF1as de Google lo mencionan",
+        w: "S\xED \xB7 su sitio web vende alimento",
         n: "S\xED \xB7 el nombre lo dice",
         c: "S\xED \xB7 cadena de tiendas de mascotas",
         v: "Probable \xB7 veterinaria",
