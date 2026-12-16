@@ -1513,7 +1513,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       }).join("") || "Sin puntos con estos filtros";
     }
     var dur = function dur(r) {
-      if (r === "Gran Santiago") return TV ? 1e4 : 9e3;
+      if (r === "Gran Santiago") return TV ? 15e3 : 9e3;
       if (r === "Chile" || r === "Metropolitana" || r === "Valpara\xEDso") return 7e3;
       var v = P.filter(function (p) {
         return p.t !== "s" && base(p) && inReg(p, r);
