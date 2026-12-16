@@ -1292,12 +1292,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       if (tgt && regB[tgt]) {
         var bar = document.querySelector(".bar");
         var side = document.body.classList.contains("solo") && !document.body.classList.contains("fmin") && innerWidth >= 600 ? bar.getBoundingClientRect().right + 12 : 12;
-        map.fitBounds(regB[tgt], {
+        var FB = TV && tgt === "Gran Santiago" ? L.latLngBounds([[-33.72, regB[tgt].getWest()], [regB[tgt].getNorth(), regB[tgt].getEast()]]) : regB[tgt];
+        map.fitBounds(FB, {
           paddingTopLeft: [side, ($("rtitle").offsetHeight || 0) + (innerWidth < 700 ? 60 : 20)],
           paddingBottomRight: [12, $("rstrip").offsetHeight + 24],
           animate: false
         });
-        if (TV) map.setZoomAround(regB[tgt].getCenter(), map.getZoom() + Math.log2(1.15), {
+        if (TV) map.setZoomAround(FB.getCenter(), map.getZoom() + Math.log2(1.15), {
           animate: false
         });
         map.setMaxBounds(regB[tgt].pad(0.6));
@@ -1512,7 +1513,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       }).join("") || "Sin puntos con estos filtros";
     }
     var dur = function dur(r) {
-      if (r === "Gran Santiago") return 9e3;
+      if (r === "Gran Santiago") return TV ? 1e4 : 9e3;
       if (r === "Chile" || r === "Metropolitana" || r === "Valpara\xEDso") return 7e3;
       var v = P.filter(function (p) {
         return p.t !== "s" && base(p) && inReg(p, r);
